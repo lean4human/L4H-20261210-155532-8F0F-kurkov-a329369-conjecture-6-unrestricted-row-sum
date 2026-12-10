@@ -24,6 +24,30 @@
           "value": "这个恒等式试图用下标位于二的幂的倍数再加一个偏移量处的数列项来计算 A329369。偏移量的取值范围决定该规则能否适用。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=0 the summation interval is the singleton {1}. At n=2^k−1 the endpoints coincide at k+1. The universal quantifiers also admit m=0 and q=0.",
+        "correspondence": {
+          "conclusion": "At every allowed triple, a(2^m*n+q) equals the inclusive sum of T(n,i) times a(2^m*(2^(i-1)-1)+q), with limits A001511(n+1) and A000120(n)+1.",
+          "correspondence": "Lean uses a329369Term for evaluation at one, a329369Coefficient for coeff i and a329369Weight for the sum of the base-two digits. A001511(n+1) becomes 1 + padicValNat 2 (n + 1), and Finset.Icc includes both endpoints.",
+          "definitions": "The source uses A329369 for the terms and A373183 for the row coefficients. The frozen manuscript expresses these as evaluation at one and extraction of the coefficient of degree i from the same integer polynomial.",
+          "hypotheses": "The source gives precisely n ≥ 0, m ≥ 0 and q ≥ 0 for the identity. The remarks about which instances are recursive describe the evaluation rule. The recursive row definitions use the parity of the row index.",
+          "reviewer": "site-review-AvZAk-Hgq_LTNOsIVX3fcx7botpZPD0R7ZSwdl90lJ8",
+          "scope": "This item fixes the affirmative printed conjecture so its negation can be submitted separately. The bounded-remainder variant is a distinct question recorded in the Trureturing dossier.",
+          "source_statement": "The signed paragraph at archived A329369 FORMULA line 293 asks the inclusive row-sum equality for n, m and q all nonnegative. The conjecture was published there on 5 June 2024."
+        },
+        "dependencies": "The target imports Mathlib for polynomials, base-two digits, padicValNat and Finset.Icc. The source correspondence for the sequence uses the fixed upstream b_zero, b_odd_index and b_even_index, and the later refutation has its own pinned declaration.",
+        "domains": "The indices n, m, q and i are natural numbers, the valuation takes the positive input n+1 for the lower endpoint, and row coefficients, evaluations and both sides of the equality are integers.",
+        "evidence": {
+          "audit_sha256": "b6a57e971a8fdf22df58f8fcf8e7eaf395c036b4753c514b9f66ae5348860255",
+          "owner_pull_request": 1,
+          "proposal_sha256": "83bb0d08d5a7c01463eb2483f18ea4bc30c20793eed7eb173919e2a310b7c890"
+        },
+        "nonvacuity": "All triples of naturals are admissible. The lower endpoint counts one plus the trailing ones of n, which is at most one plus the total count of ones. The interval therefore has at least one index.",
+        "preparer": "site-publication-0e683de02051d9b1c7e7718f5d8aa96dfd51e538",
+        "reviewer": "site-review-AvZAk-Hgq_LTNOsIVX3fcx7botpZPD0R7ZSwdl90lJ8",
+        "source_sha256": "eef325e5d4701816dd3a0a7031828ff46c9dd3c0b3864ffaa6bfc6ca76d770c2",
+        "target_digest": "bca27270362cd451dc9bc27921bc5672619b8f0aecd531a5531de73f3cbc32f2"
+      },
       "source": {
         "authors": [
           "Mikhail Kurkov"
@@ -34,7 +58,7 @@
         "revision": "0e683de02051d9b1c7e7718f5d8aa96dfd51e538",
         "sha256": "eef325e5d4701816dd3a0a7031828ff46c9dd3c0b3864ffaa6bfc6ca76d770c2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bca27270362cd451dc9bc27921bc5672619b8f0aecd531a5531de73f3cbc32f2"
     }
   }
