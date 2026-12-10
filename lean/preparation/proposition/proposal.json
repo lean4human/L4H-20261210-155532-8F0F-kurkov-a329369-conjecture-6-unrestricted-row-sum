@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The row polynomials are defined by $R_0(x)=x$, $R_{2r+1}(x)=xR_r(x)$ for $r\\ge 0$, and $R_{2r}(x)=x\\bigl(R_r(x+1)-R_r(x)\\bigr)$ for $r>0$.",
+      "id": "row-polynomials",
+      "lean_fragment": "noncomputable def a329369Difference (P : Polynomial Int) : Polynomial Int :=\n  X * (P.comp (X + 1) - P)\n\nnoncomputable def a329369Row (n : Nat) : Polynomial Int :=\n  if h : n = 0 then X\n  else if n % 2 = 0 then a329369Difference (a329369Row (n / 2))\n  else X * a329369Row (n / 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$T(n,i)$ the coefficient of $x^i$ in the row polynomial $R_n(x)$ of OEIS A373183",
+      "id": "row-coefficient",
+      "lean_fragment": "noncomputable def a329369Coefficient (n i : Nat) : Int :=\n  (a329369Row n).coeff i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence can be read as $a(n)=R_n(1)$. This evaluation has the A329369 initial value $a(0)=1$ and recurrences $a(2r+1)=a(r)$ for $r\\ge0$ and $a(2r)=a(r)+a(r-2^{v_2(r)})+a(2r-2^{v_2(r)})$ for $r>0$.",
+      "id": "sequence-evaluation",
+      "lean_fragment": "noncomputable def a329369Term (n : Nat) : Int := (a329369Row n).eval 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the following identity valid for every $n,m,q\\in\\mathbb{N}_0$?",
+      "id": "universal-domain",
+      "lean_fragment": "  ∀ n m q : Nat,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{i=1+v_2(n+1)}^{\\operatorname{wt}(n)+1}",
+      "id": "inclusive-sum-range",
+      "lean_fragment": "∑ i ∈ Finset.Icc (1 + padicValNat 2 (n + 1)) (a329369Weight n + 1),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(2^m n+q)=\n\\sum_{i=1+v_2(n+1)}^{\\operatorname{wt}(n)+1}\nT(n,i)\\,a\\bigl(2^m(2^{i-1}-1)+q\\bigr).\n$$",
+      "id": "row-sum-equality",
+      "lean_fragment": "    a329369Term (2 ^ m * n + q) =\n      ∑ i ∈ Finset.Icc (1 + padicValNat 2 (n + 1)) (a329369Weight n + 1),\n        a329369Coefficient n i * a329369Term (2 ^ m * (2 ^ (i - 1) - 1) + q)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0e683de02051d9b1c7e7718f5d8aa96dfd51e538",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target gives the row recursion over integer polynomials, evaluates the rows at one, and states the inclusive sum for all three natural-number indices.",
+      "credit": "Mikhail Kurkov proposed Conjecture 6 in OEIS A329369 on 5 June 2024. Trureturing contributors supplied a formal refutation of the printed range in not_kurkovRowRecurrence at 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+      "motivation": "The conjecture asks whether a term of A329369 can be recovered from a weighted sum determined by one row of A373183 for every nonnegative offset.",
+      "statement": "Let $a(n)$ denote OEIS A329369 and $T(n,i)$ the coefficient of $x^i$ in the row polynomial $R_n(x)$ of OEIS A373183. Let $v_2(s)$ be the exponent of $2$ in the positive integer $s$, and let $\\operatorname{wt}(n)$ count the ones in the binary expansion of $n$.\n\nIs the following identity valid for every $n,m,q\\in\\mathbb{N}_0$?\n$$\na(2^m n+q)=\n\\sum_{i=1+v_2(n+1)}^{\\operatorname{wt}(n)+1}\nT(n,i)\\,a\\bigl(2^m(2^{i-1}-1)+q\\bigr).\n$$",
+      "title": "Kurkov’s OEIS A329369 Conjecture 6 on the row sum with unrestricted offsets"
+    },
+    "zh": {
+      "contribution": "Lean 在整数系数多项式上定义行递推，将行多项式在一处求值，随后对三个非负整数下标写出包含两端点的有限和等式。",
+      "credit": "Mikhail Kurkov 于 2024 年 6 月 5 日在 OEIS A329369 提出猜想 6。Trureturing 的固定提交 5c944556f920f3b2806b458e82866ad0544e7b5b 中，声明 not_kurkovRowRecurrence 给出了原文范围的形式化否证。",
+      "motivation": "原猜想询问能否用 A373183 一行的系数加权求和来求出 A329369 的数列项，并允许任意非负偏移量。",
+      "statement": "记 $a(n)$ 为 OEIS A329369 数列的第 $n$ 项，$T(n,i)$ 为 OEIS A373183 的行多项式 $R_n(x)$ 中 $x^i$ 的系数。对正整数 $s$，令 $v_2(s)$ 为 $s$ 中因子 $2$ 的指数。令 $\\operatorname{wt}(n)$ 为 $n$ 的二进制展开中 $1$ 的个数。\n\n下列恒等式是否对所有 $n,m,q\\in\\mathbb{N}_0$ 成立？\n$$\na(2^m n+q)=\n\\sum_{i=1+v_2(n+1)}^{\\operatorname{wt}(n)+1}\nT(n,i)\\,a\\bigl(2^m(2^{i-1}-1)+q\\bigr).\n$$",
+      "title": "Kurkov 关于 OEIS A329369 不限偏移量的行系数加权和猜想 6"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-155532-8F0F-kurkov-a329369-conjecture-6-unrestricted-row-sum",
+  "review_scope": {
+    "boundary_cases": "At n=0 the summation interval is the singleton {1}. At n=2^k−1 the endpoints coincide at k+1. The universal quantifiers also admit m=0 and q=0.",
+    "correspondence": {
+      "conclusion": "At every allowed triple, a(2^m*n+q) equals the inclusive sum of T(n,i) times a(2^m*(2^(i-1)-1)+q), with limits A001511(n+1) and A000120(n)+1.",
+      "correspondence": "Lean uses a329369Term for evaluation at one, a329369Coefficient for coeff i and a329369Weight for the sum of the base-two digits. A001511(n+1) becomes 1 + padicValNat 2 (n + 1), and Finset.Icc includes both endpoints.",
+      "definitions": "The source uses A329369 for the terms and A373183 for the row coefficients. The frozen manuscript expresses these as evaluation at one and extraction of the coefficient of degree i from the same integer polynomial.",
+      "hypotheses": "The source gives precisely n ≥ 0, m ≥ 0 and q ≥ 0 for the identity. The remarks about which instances are recursive describe the evaluation rule. The recursive row definitions use the parity of the row index.",
+      "reviewer": "site-review-AvZAk-Hgq_LTNOsIVX3fcx7botpZPD0R7ZSwdl90lJ8",
+      "scope": "This item fixes the affirmative printed conjecture so its negation can be submitted separately. The bounded-remainder variant is a distinct question recorded in the Trureturing dossier.",
+      "source_statement": "The signed paragraph at archived A329369 FORMULA line 293 asks the inclusive row-sum equality for n, m and q all nonnegative. The conjecture was published there on 5 June 2024."
+    },
+    "dependencies": "The target imports Mathlib for polynomials, base-two digits, padicValNat and Finset.Icc. The source correspondence for the sequence uses the fixed upstream b_zero, b_odd_index and b_even_index, and the later refutation has its own pinned declaration.",
+    "domains": "The indices n, m, q and i are natural numbers, the valuation takes the positive input n+1 for the lower endpoint, and row coefficients, evaluations and both sides of the equality are integers.",
+    "nonvacuity": "All triples of naturals are admissible. The lower endpoint counts one plus the trailing ones of n, which is at most one plus the total count of ones. The interval therefore has at least one index.",
+    "preparer": "site-publication-0e683de02051d9b1c7e7718f5d8aa96dfd51e538",
+    "reviewer": "site-review-AvZAk-Hgq_LTNOsIVX3fcx7botpZPD0R7ZSwdl90lJ8",
+    "source_sha256": "eef325e5d4701816dd3a0a7031828ff46c9dd3c0b3864ffaa6bfc6ca76d770c2",
+    "target_digest": "bca27270362cd451dc9bc27921bc5672619b8f0aecd531a5531de73f3cbc32f2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Kurkov"
+    ],
+    "locator": "OEIS A329369, FORMULA, Conjecture 6, dated 5 June 2024. The printed variables $n,m,q$ are all nonnegative integers.",
+    "path": "README.md",
+    "prior_credit": "Mikhail Kurkov proposed the identity in A329369 in 2024. In the fixed Trureturing source, not_kurkovRowRecurrence refutes the printed statement at $(n,m,q)=(2,0,1)$. The row evaluation agrees with the A329369 recurrences by b_zero, b_odd_index, and b_even_index in the same source.",
+    "revision": "0e683de02051d9b1c7e7718f5d8aa96dfd51e538",
+    "sha256": "eef325e5d4701816dd3a0a7031828ff46c9dd3c0b3864ffaa6bfc6ca76d770c2"
+  },
+  "source_digest": "eef325e5d4701816dd3a0a7031828ff46c9dd3c0b3864ffaa6bfc6ca76d770c2",
+  "sources": {
+    "README.md": {
+      "sha256": "eef325e5d4701816dd3a0a7031828ff46c9dd3c0b3864ffaa6bfc6ca76d770c2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\nopen scoped BigOperators\n\n-- Row definitions adapted from Trureturing's DyadicRowPolynomialRecurrence.lean.\nnoncomputable def a329369Difference (P : Polynomial Int) : Polynomial Int :=\n  X * (P.comp (X + 1) - P)\n\nnoncomputable def a329369Row (n : Nat) : Polynomial Int :=\n  if h : n = 0 then X\n  else if n % 2 = 0 then a329369Difference (a329369Row (n / 2))\n  else X * a329369Row (n / 2)\ntermination_by n\ndecreasing_by all_goals exact Nat.div_lt_self (Nat.pos_of_ne_zero h) (by decide)\n\ndef a329369Weight (n : Nat) : Nat := (Nat.digits 2 n).sum\n\nnoncomputable def a329369Coefficient (n i : Nat) : Int :=\n  (a329369Row n).coeff i\n\nnoncomputable def a329369Term (n : Nat) : Int := (a329369Row n).eval 1\n\ndef wishpool_target_prop : Prop :=\n  ∀ n m q : Nat,\n    a329369Term (2 ^ m * n + q) =\n      ∑ i ∈ Finset.Icc (1 + padicValNat 2 (n + 1)) (a329369Weight n + 1),\n        a329369Coefficient n i * a329369Term (2 ^ m * (2 ^ (i - 1) - 1) + q)\n",
+    "state": "preparing",
+    "target_digest": "bca27270362cd451dc9bc27921bc5672619b8f0aecd531a5531de73f3cbc32f2"
+  },
+  "target_id": "proposition"
+}
