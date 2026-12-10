@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0 the base case takes precedence. At n=1 the odd branch gives X times R₀, which is X squared.",
+      "clause": "row-polynomials",
+      "conclusion": "The three clauses determine an integer polynomial at each natural index and identify the rows whose coefficients are used.",
+      "definitions": "The parity branches set R₀ to X and apply multiplication by X or X times the forward difference to R at the half index.",
+      "dependencies": "Polynomial composition with X+1 is evaluation of the input polynomial at X+1 as a polynomial. Nat.div_lt_self supplies the decreasing argument.",
+      "hypotheses": "The initial test isolates n=0. The even branch thus uses n=2r with r positive, and the odd branch includes n=1.",
+      "nonvacuity": "The recursion covers every natural index, and for each positive index n the half index is strictly smaller than n.",
+      "quantifiers": "The base case specifies row zero. The odd clause ranges over every natural r and the even clause covers every positive r.",
+      "scope_and_credit": "The A329369 conjecture references A373183 rows. The fixed dossier Motivation lines 27–31 supplies these recurrences and the frozen Target comment credits the Trureturing row module.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row zero is X, whose coefficient at degree one is one. Degree zero is outside the conjecture interval.",
+      "clause": "row-coefficient",
+      "conclusion": "Each term in the sum uses the degree-i coefficient of the original row n, with no shift of the polynomial degree.",
+      "definitions": "Polynomial.coeff i is the coefficient of the monomial X to degree i, over the integers of the row polynomial.",
+      "dependencies": "The coefficient function uses only the recursively defined row and Mathlib Polynomial.coeff. Upstream T is the corresponding fixed coefficient definition.",
+      "hypotheses": "The source triangle has positive column indices. The conjecture lower bound is at least one, so every queried degree is positive.",
+      "nonvacuity": "At n=0 the inclusive interval contains i=1 and the coefficient function supplies the corresponding triangle entry.",
+      "quantifiers": "The coefficient function takes natural row and degree indices. The conjecture uses only degrees in its finite interval.",
+      "scope_and_credit": "A329369 FORMULA line 293 names A373183(n,i) as the multiplier. The frozen excerpt labels that multiplier T(n,i).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial value is one. The odd rule includes r=0 and makes the term at index one equal to the term at zero.",
+      "clause": "sequence-evaluation",
+      "conclusion": "The fixed b_zero, b_odd_index and b_even_index lemmas identify the initial value and recurrences with A329369.",
+      "definitions": "The term is the evaluation of the integer row polynomial at one. The valuation in the even recurrence is the exponent of two dividing r.",
+      "dependencies": "The fixed upstream file lines 34–41 establishes the three matching recurrences for b, which is evaluation of the upstream row at one.",
+      "hypotheses": "The even step requires r positive so the valuation is at a positive input and two to that exponent is at most r.",
+      "nonvacuity": "For positive r, each of r, r−2^v₂(r) and 2r−2^v₂(r) is a natural index smaller than 2r, so the recurrences identify all terms uniquely.",
+      "quantifiers": "The target defines evaluation for every n in Nat. The odd recurrence holds for r≥0 and the even recurrence holds for r>0.",
+      "scope_and_credit": "A329369 FORMULA lines 255 and 257 give the sequence recurrences and cite earlier excedance-set work. The printed row-sum conjecture has its own Kurkov attribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The tuple (0,0,0) is in the domain. The counterexample tuple (2,0,1) is also in the printed domain.",
+      "clause": "universal-domain",
+      "conclusion": "The proposition asks whether equality holds at every admissible triple, including arbitrarily large values of the offset q.",
+      "definitions": "The notation ℕ₀ denotes the natural numbers starting at zero. Lean expresses this domain directly using the type Nat.",
+      "dependencies": "The domain is intrinsic to Nat. The proposition introduces no hypotheses, external predicates or extra parameters for the indices.",
+      "hypotheses": "The nonnegative domain is the entire premise. In the source, the clause describing when the rule is recursive follows the assertion.",
+      "nonvacuity": "The universal statement has concrete instances because Nat contains zero and every nonnegative offset is permitted independently of n and m.",
+      "quantifiers": "All three variables are universally quantified in the same order and each ranges over the natural numbers including zero.",
+      "scope_and_credit": "Kurkov gives the unrestricted range in A329369 FORMULA line 293. The bounded-remainder variant belongs to the separate dossier question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=0 the endpoints are both one. For a row n=2^k−1 both endpoints are k+1, so the interval is a singleton.",
+      "clause": "inclusive-sum-range",
+      "conclusion": "Finset.Icc expresses exactly the inclusive interval in the source. Each index in that interval contributes once.",
+      "definitions": "A001511(n+1) is 1+v₂(n+1), and A000120(n) is the binary ones count implemented as the sum of the base-two digits.",
+      "dependencies": "The range uses Mathlib Finset.Icc and padicValNat, and a329369Weight is the Nat.digits 2 sum at Target.lean line 17.",
+      "hypotheses": "The valuation input n+1 is positive, and the lower endpoint is at least one. The sum uses the printed upper endpoint with its added one.",
+      "nonvacuity": "The valuation of n+1 counts trailing ones of n, at most its total binary ones count, so the interval is nonempty.",
+      "quantifiers": "For each natural n the summation index i ranges over all natural numbers between the two displayed endpoints, including both.",
+      "scope_and_credit": "A329369 FORMULA line 293 links the ruler sequence A001511 and the ones-counting sequence A000120 at the printed endpoints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the singleton term has coefficient one and index q, and the left side also has index q.",
+      "clause": "row-sum-equality",
+      "conclusion": "The frozen target asserts the positive equality of the integer sequence term and the integer weighted sum at the exact printed indices.",
+      "definitions": "The left index multiplies n by 2^m before adding q. The summand uses row n and adds the same q after scaling 2^(i−1)−1.",
+      "dependencies": "The equality uses the local coefficient, row evaluation and weight definitions. The fixed upstream refutation targets the same equality via b, T, wt and kurkovSum.",
+      "hypotheses": "Since i is at least one, i−1 is ordinary subtraction on the allowed indices. The power 2^(i−1) is also at least one.",
+      "nonvacuity": "The formula compares a defined integer on each side for every triple, including the instance where the fixed refutation obtains unequal values.",
+      "quantifiers": "The identity is universally asserted over n, m and q. Within each instance the sum binds the degree index i.",
+      "scope_and_credit": "The equality is Kurkov’s 5 June 2024 conjecture. The separate fixed Trureturing declaration not_kurkovRowRecurrence establishes its negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "83bb0d08d5a7c01463eb2483f18ea4bc30c20793eed7eb173919e2a310b7c890",
+  "repository": "lean4human/L4H-20261210-155532-8F0F-kurkov-a329369-conjecture-6-unrestricted-row-sum",
+  "reviewer_operation": "site-review-AvZAk-Hgq_LTNOsIVX3fcx7botpZPD0R7ZSwdl90lJ8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A329369 FORMULA line 293 gives one equation, two inclusive sum endpoints and three nonnegative variables. Its two sequence references identify the term and row coefficient. The frozen prose makes the row recursion, evaluation, binary weight and valuation explicit, with the A329369 recurrences supported by FORMULA lines 255–257 and the fixed upstream b lemmas. The note on recursive evaluation for particular n adds no hypothesis to the printed equation. The separate bounded-offset variant remains outside this target.",
+  "source_digest": "eef325e5d4701816dd3a0a7031828ff46c9dd3c0b3864ffaa6bfc6ca76d770c2",
+  "target_id": "proposition"
+}
