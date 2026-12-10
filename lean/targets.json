@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-155532-8F0F-kurkov-a329369-conjecture-6-unrestricted-row-sum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ denote OEIS A329369 and $T(n,i)$ the coefficient of $x^i$ in the row polynomial $R_n(x)$ of OEIS A373183. Let $v_2(s)$ be the exponent of $2$ in the positive integer $s$, and let $\\operatorname{wt}(n)$ count the ones in the binary expansion of $n$.\n\nIs the following identity valid for every $n,m,q\\in\\mathbb{N}_0$?\n$$\na(2^m n+q)=\n\\sum_{i=1+v_2(n+1)}^{\\operatorname{wt}(n)+1}\nT(n,i)\\,a\\bigl(2^m(2^{i-1}-1)+q\\bigr).\n$$",
+          "title": "Kurkov’s OEIS A329369 Conjecture 6 on the row sum with unrestricted offsets",
+          "value": "The identity would express an A329369 term through terms at offsets from multiples of powers of two. The quantified offset determines when this proposed rule could apply."
+        },
+        "zh": {
+          "statement": "记 $a(n)$ 为 OEIS A329369 数列的第 $n$ 项，$T(n,i)$ 为 OEIS A373183 的行多项式 $R_n(x)$ 中 $x^i$ 的系数。对正整数 $s$，令 $v_2(s)$ 为 $s$ 中因子 $2$ 的指数。令 $\\operatorname{wt}(n)$ 为 $n$ 的二进制展开中 $1$ 的个数。\n\n下列恒等式是否对所有 $n,m,q\\in\\mathbb{N}_0$ 成立？\n$$\na(2^m n+q)=\n\\sum_{i=1+v_2(n+1)}^{\\operatorname{wt}(n)+1}\nT(n,i)\\,a\\bigl(2^m(2^{i-1}-1)+q\\bigr).\n$$",
+          "title": "Kurkov 关于 OEIS A329369 不限偏移量的行系数加权和猜想 6",
+          "value": "这个恒等式试图用下标位于二的幂的倍数再加一个偏移量处的数列项来计算 A329369。偏移量的取值范围决定该规则能否适用。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "OEIS A329369, FORMULA, Conjecture 6, dated 5 June 2024. The printed variables $n,m,q$ are all nonnegative integers.",
+        "path": "README.md",
+        "prior_credit": "Mikhail Kurkov proposed the identity in A329369 in 2024. In the fixed Trureturing source, not_kurkovRowRecurrence refutes the printed statement at $(n,m,q)=(2,0,1)$. The row evaluation agrees with the A329369 recurrences by b_zero, b_odd_index, and b_even_index in the same source.",
+        "revision": "0e683de02051d9b1c7e7718f5d8aa96dfd51e538",
+        "sha256": "eef325e5d4701816dd3a0a7031828ff46c9dd3c0b3864ffaa6bfc6ca76d770c2"
+      },
+      "state": "preparing",
+      "target_digest": "bca27270362cd451dc9bc27921bc5672619b8f0aecd531a5531de73f3cbc32f2"
+    }
+  }
 }
